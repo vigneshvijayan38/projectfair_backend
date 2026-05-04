@@ -6,6 +6,8 @@ const userController = require('./controller/userController')
 
 //import projectController
 const projectController = require('./controller/projectController')
+// import purchaseController
+const purchaseController = require('./controller/purchaseController')
 
 //import jwtmiddleware
 const jwt = require('./middleware/jwtMiddleware')
@@ -46,7 +48,12 @@ const multerConfig = require('./middleware/multerMiddleware')
 
       //editProfile
       router.put('/edit-profile',jwt,multerConfig.single('profile'),userController.editProfileController)
-
+// getting the owner of the project
+router.get('/project-owner/:id',userController.getProjectOwnerController)
+// store purchase details
+router.post('/add-purchase',jwt,purchaseController.addPurchaseController)
+// check purchase details
+router.get('/check-purchase/:projectId',jwt,purchaseController.checkPurchaseController)
  //4)export  the router
  module.exports = router
  

@@ -8,7 +8,7 @@ exports.addProjectController = async(req,res)=>{
    const userId = req.payload
    console.log(userId);
 
-   const{title , language, github, website,overview} =req.body
+   const{title , language, github, website,overview,price} =req.body
    const projImage = req.file.filename
 
    try {
@@ -18,7 +18,7 @@ exports.addProjectController = async(req,res)=>{
       }
       else{
          const newProject = new projects({
-            title,language,github,website,overview,projImage,userId
+            title,language,github,website,overview,projImage,price,userId
          })
          await newProject.save()
          res.status(200).json(newProject)
@@ -105,14 +105,14 @@ exports.editProjectController = async(req,res)=>{
    const {id} = req.params
    const userId = req.payload
 
-   const {title,language,github,website,overview,projImage} = req.body
+   const {title,language,github,website,overview,projImage,price} = req.body
 
    const uploadedImage = req.file? req.file.filename:projImage
 
    try {
       
       const existingProject = await projects.findByIdAndUpdate({_id:id},{
-         title,language,github,website,overview,projImage:uploadedImage,userId
+         title,language,github,website,overview,price,projImage:uploadedImage,userId
       })
       await existingProject.save()
       res.status(200).json(existingProject)
